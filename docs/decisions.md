@@ -36,3 +36,28 @@ but nothing in this suite needs it.
 
 Rejected: keeping the 2026.9.0 floor, which would offer this release to cores that lack
 `UpdateFailedUnreachable`.
+
+## An unreachable Kidde cloud is logged once at info level
+
+Recorded 2026-12-07. Core 2026.12 adds `UpdateFailedUnreachable`, a subclass of
+`UpdateFailed` that the coordinator logs once at info level instead of error (developer
+blog 2026-11-13). The cloud coordinator raises it only when the cloud gave no answer: its
+own 30 s timeout, or a client error whose direct cause is an aiohttp connection error or
+a timeout (`is_unreachable` in `api.py`). An outage of the internet link or of the Kidde
+cloud then reads as an outage, not as an integration error.
+
+Three failures stay `UpdateFailed`, logged at error level, because the host answered:
+
+- an HTTP error status (an auth status still raises `ConfigEntryAuthFailed`);
+- a reply that could not be read, such as a truncated payload;
+- a TLS or certificate failure. aiohttp 3.14.5 raises `ClientSSLError` and
+  `ClientConnectorCertificateError` as subclasses of `ClientConnectorError`, and
+  `ssl.SSLError` is an `OSError`, so these are matched before the connection errors. A
+  trust failure has to stay visible at the default log level.
+
+Only the direct cause is checked. A TLS error after the handshake reaches the client as a
+`ClientOSError` caused by the `ssl.SSLError`; that is a dropped connection and counts as
+unreachable.
+
+Rejected: raising `UpdateFailedUnreachable` for every `KiddeClientCommunicationError`,
+which would hide HTTP errors and certificate failures at info level.

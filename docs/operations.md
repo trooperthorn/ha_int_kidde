@@ -10,8 +10,10 @@ scripts tools`, `pytest tests/ -v`, then `python scripts/build_release_artifacts
 version step fails on anything older than 3.14.2, the floor that core 2026.12 requires
 (`REQUIRED_PYTHON_VER` in `homeassistant/const.py`).
 
-The suite covers the pure-Python protocol, capture, identity, and model modules and
-imports no Home Assistant runtime, so it runs with plain `pytest`. Do not install the
+The suite covers the pure-Python protocol, capture, identity, and model modules, and the
+cloud client's error classification in `api.py`, and imports no Home Assistant runtime, so
+it runs with plain `pytest`. `aiohttp` is pinned for the client tests at the version core
+2026.12.0 constrains it to (`homeassistant/package_constraints.txt`). Do not install the
 Home Assistant test harness for it: the harness registers an async autouse fixture that
 turns every synchronous test into a setup error under pytest 9. Entity and config-flow
 behavior is exercised against a live instance (see `design.md`), not in this suite.
