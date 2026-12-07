@@ -22,3 +22,17 @@ Rejected on 2026-09-04: the previous flow, where the release job computed the ne
 version, committed the manifest bump straight to `main` with `[skip ci]`, and tagged it.
 That flow needed a partial-failure recovery rule (a bump pushed but never tagged), could
 not coexist with branch protection, and put unreviewed bytes on the default branch.
+
+## Minimum Home Assistant is 2026.12.0, and the suite stays on plain pytest
+
+Recorded 2026-12-07. `hacs.json` sets `homeassistant` to 2026.12.0, the current stable
+core. The cloud coordinator raises `UpdateFailedUnreachable`, which core added in
+2026.12, so an older core cannot import the integration. CI runs on Python 3.14 and
+fails on anything older than 3.14.2, the `REQUIRED_PYTHON_VER` of core 2026.12.0.
+
+The suite still imports no Home Assistant runtime and keeps plain `pytest`, for the
+reason in `operations.md`. Core now publishes its own harness, `pytest-homeassistant`,
+but nothing in this suite needs it.
+
+Rejected: keeping the 2026.9.0 floor, which would offer this release to cores that lack
+`UpdateFailedUnreachable`.

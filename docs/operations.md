@@ -6,7 +6,9 @@ The test gate and the release path. Wire-level facts live in `protocol.md`.
 
 The gate is the same on a workstation and in CI: `ruff check custom_components tests
 scripts tools`, `pytest tests/ -v`, then `python scripts/build_release_artifacts.py
---validate-only`. Pins live in `requirements_test.txt`.
+--validate-only`. Pins live in `requirements_test.txt`. CI runs on Python 3.14 and its
+version step fails on anything older than 3.14.2, the floor that core 2026.12 requires
+(`REQUIRED_PYTHON_VER` in `homeassistant/const.py`).
 
 The suite covers the pure-Python protocol, capture, identity, and model modules and
 imports no Home Assistant runtime, so it runs with plain `pytest`. Do not install the
