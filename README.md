@@ -1,6 +1,6 @@
 <!-- ha-marketplace:exclude-start -->
 [![HACS Custom](https://img.shields.io/badge/HACS-custom-blue.svg?style=for-the-badge)](https://hacs.xyz)
-[![Tests](https://img.shields.io/github/actions/workflow/status/trooperthorn/ha_int_kidde/tests.yaml?style=for-the-badge&label=tests)](https://github.com/trooperthorn/ha_int_kidde/actions/workflows/tests.yaml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/trooperthorn/ha_int_kidde/test.yml?style=for-the-badge&label=tests)](https://github.com/trooperthorn/ha_int_kidde/actions/workflows/test.yml)
 <!-- ha-marketplace:exclude-end -->
 
 # Kidde HomeSafe Integration
