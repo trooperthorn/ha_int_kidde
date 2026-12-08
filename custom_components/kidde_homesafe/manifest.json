@@ -11,10 +11,17 @@
       "connectable": false
     }
   ],
+  "categories": [
+    "security_safety.smoke_co_alarms"
+  ],
   "codeowners": [
     "@trooperthorn"
   ],
   "config_flow": true,
+  "connectivity": [
+    "bluetooth",
+    "cloud"
+  ],
   "dependencies": [
     "bluetooth_adapters"
   ],

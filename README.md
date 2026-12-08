@@ -1,5 +1,7 @@
+<!-- ha-marketplace:exclude-start -->
 [![HACS Custom](https://img.shields.io/badge/HACS-custom-blue.svg?style=for-the-badge)](https://hacs.xyz)
 [![Tests](https://img.shields.io/github/actions/workflow/status/trooperthorn/ha_int_kidde/test.yml?style=for-the-badge&label=tests)](https://github.com/trooperthorn/ha_int_kidde/actions/workflows/test.yml)
+<!-- ha-marketplace:exclude-end -->
 
 # Kidde HomeSafe Integration
 
@@ -38,12 +40,25 @@ Local Bluetooth (experimental):
   and identity-frame fingerprint. The installed test units are owner-identified
   30CUAR-W alarms; the advertised name alone does not prove a printed model.
 
-## Installation (HACS)
+## Installation
 
-1. Add `https://github.com/trooperthorn/ha_int_kidde` as a custom
-   repository in HACS (category: integration).
-2. Install **Kidde HomeSafe** and restart Home Assistant.
-3. Settings → Devices & Services → **Add Integration** → *Kidde HomeSafe*.
+Requires Home Assistant 2026.12.0 or later.
+
+<!-- ha-marketplace:exclude-start -->
+Install it from the Marketplace, which is built into Home Assistant since
+2026.11 and replaces HACS:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_int_kidde&category=integration)
+
+The badge opens this repository in the Marketplace of your own Home
+Assistant. If the Marketplace does not know the repository yet, it offers
+to add it as a custom repository first, which needs a GitHub connection.
+Then install **Kidde HomeSafe**. A first install loads without a restart,
+because the integration has a config flow.
+<!-- ha-marketplace:exclude-end -->
+
+Then go to Settings → Devices & Services → **Add Integration** →
+*Kidde HomeSafe*.
 
 ### Cloud setup
 
