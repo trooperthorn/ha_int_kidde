@@ -18,13 +18,18 @@ from homeassistant.components.bluetooth.passive_update_coordinator import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 
 from .api import (
     KiddeClient,
     KiddeClientAuthError,
     KiddeClientCommunicationError,
     KiddeDataset,
+    is_unreachable,
 )
 from .ble import KiddeBLEAdvertisement, parse_service_info
 from .const import CLOUD_TIMEOUT, DOMAIN
@@ -67,7 +72,16 @@ class KiddeCoordinator(DataUpdateCoordinator[KiddeDataset]):
                 return await self.client.get_data(get_events=False)
         except KiddeClientAuthError as err:
             raise ConfigEntryAuthFailed from err
-        except (KiddeClientCommunicationError, TimeoutError) as err:
+        except TimeoutError as err:
+            raise UpdateFailedUnreachable(
+                f"No answer from the Kidde cloud within {CLOUD_TIMEOUT} s"
+            ) from err
+        except KiddeClientCommunicationError as err:
+            if is_unreachable(err):
+                raise UpdateFailedUnreachable(
+                    "Cannot reach the Kidde cloud "
+                    f"({type(err.__cause__).__name__}): {err}"
+                ) from err
             raise UpdateFailed(
                 f"Error communicating with the Kidde cloud: {err}"
             ) from err

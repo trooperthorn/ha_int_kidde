@@ -16,6 +16,7 @@ Improvements over the upstream package:
 from __future__ import annotations
 
 import asyncio
+import ssl
 from dataclasses import dataclass
 from enum import StrEnum, auto
 from typing import Any, Literal
@@ -45,6 +46,24 @@ class KiddeClientAuthError(KiddeClientError):
 
 class KiddeClientCommunicationError(KiddeClientError):
     """The Kidde cloud could not be reached or returned an error."""
+
+
+# aiohttp raises TLS and certificate failures as connection errors, so they
+# are matched first; see docs/decisions.md.
+_TLS_ERRORS = (aiohttp.ClientSSLError, aiohttp.ServerFingerprintMismatch, ssl.SSLError)
+
+
+def is_unreachable(err: KiddeClientCommunicationError) -> bool:
+    """Return whether the cloud gave no answer at all.
+
+    True for a connection error or a timeout. False for an HTTP error status,
+    a reply that could not be read, and a TLS or certificate failure, because
+    the host answered. Only the direct cause is checked.
+    """
+    cause = err.__cause__
+    if cause is None or isinstance(cause, _TLS_ERRORS):
+        return False
+    return isinstance(cause, (aiohttp.ClientConnectionError, TimeoutError))
 
 
 def _dict_by_ids(items: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
